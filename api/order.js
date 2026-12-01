@@ -51,7 +51,10 @@ function buildOrder(body, now) {
 
   if (name.length < 3 || name.length > 80) errors.name = 'Въведи имената си.';
   const digits = phone.replace(/[^\d]/g, '');
-  if (!/^[+\d\s()\-/]+$/.test(phone) || digits.length < 9 || digits.length > 15) errors.phone = 'Въведи валиден телефон.';
+  // български мобилен (087/088/089/098/099 или +359 …) трябва да е точно 10 цифри (или +359 + 9 цифри) — иначе не може да се звънне
+  const compact = phone.replace(/[^\d+]/g, '');
+  const badMobile = /^(0|\+?359)(8[789]|9[89])/.test(compact) && !/^(0|\+?359)(8[789]|9[89])\d{7}$/.test(compact);
+  if (!/^[+\d\s()\-/]+$/.test(phone) || digits.length < 9 || digits.length > 15 || badMobile) errors.phone = 'Въведи валиден телефон.';
   if (!EMAIL_RE.test(email) || email.length > 120) errors.email = 'Въведи валиден имейл.';
   if (!D.ORDER.portals.includes(address)) errors.address = `Избери къде да доставим: ${D.ORDER.portals.join(' или ')}.`;
   if (body.aec !== true) errors.aec = 'Доставяме само в АЕЦ Козлодуй — потвърди адреса.';

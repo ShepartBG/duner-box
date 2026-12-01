@@ -53,6 +53,8 @@ test('панел: приемам → доставена; клиентът и с�
   await expect(card.locator('.badge')).toHaveText('Чака');
   await expect(card).toContainText(name);
   await expect(card.locator('.ord__addr')).toHaveText('📍 Портал ЕП-2');
+  await expect(card.locator('.ord__email')).toHaveText('✉️ test@example.com'); // ако телефонът е сгрешен — има имейл
+  await expect(card.locator('.ord__email')).toHaveAttribute('href', 'mailto:test@example.com');
   await expect(card.locator('.ord__notes')).toHaveText('По-лют сос');
   await expect(card).toContainText('сосове: люто');
   await expect(card.locator('.ord__total')).toContainText('11,50 €');

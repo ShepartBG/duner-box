@@ -96,6 +96,13 @@ test('валидира задължителните полета', async () => {
   expect(sent).toHaveLength(0);
 });
 
+test('мобилен номер с липсваща цифра се отказва, верните формати минават', async () => {
+  const { fetchImpl } = fakeResend();
+  const check = async (phone) => (await handleOrder(good({ phone }), { now: OPEN, env: ENV, fetchImpl, ip: `2.2.${phone.length}.${phone.charCodeAt(phone.length - 1)}` })).json.fields?.phone;
+  for (const bad of ['087965151', '+359 87 965 151', '08796515123']) expect(await check(bad), bad).toBe('Въведи валиден телефон.');
+  for (const okp of ['0879 651 512', '+359 879 651 512', '359879651512', '0973 8 12 34', '0988 123 456', '+44 20 7946 0958']) expect(await check(okp), okp).toBeUndefined();
+});
+
 test('отказва празна количка, непознати позиции и невалидни количества', async () => {
   const cases = [
     [],

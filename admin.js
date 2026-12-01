@@ -195,6 +195,7 @@
         <div class="ord__who">
           <span class="ord__name">${esc(o.name)}</span>
           <a class="ord__phone" href="tel:${esc(tel)}">📞 ${esc(o.phone)}</a>
+          ${o.email ? `<a class="ord__email" href="mailto:${esc(o.email)}">✉️ ${esc(o.email)}</a>` : ''}
         </div>
         ${o.address ? `<p class="ord__addr">📍 ${esc(o.address)}</p>` : ''}
         ${o.notes ? `<p class="ord__notes">${esc(o.notes)}</p>` : ''}

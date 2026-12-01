@@ -442,7 +442,9 @@ function validate(data) {
   const errs = {};
   if (data.name.trim().length < 3) errs.name = 'Въведи имената си.';
   const digits = data.phone.replace(/[^\d]/g, '');
-  if (!/^[+\d\s()\-/]+$/.test(data.phone.trim()) || digits.length < 9 || digits.length > 15) errs.phone = 'Въведи валиден телефон.';
+  const compact = data.phone.replace(/[^\d+]/g, '');
+  const badMobile = /^(0|\+?359)(8[789]|9[89])/.test(compact) && !/^(0|\+?359)(8[789]|9[89])\d{7}$/.test(compact);
+  if (!/^[+\d\s()\-/]+$/.test(data.phone.trim()) || digits.length < 9 || digits.length > 15 || badMobile) errs.phone = 'Въведи валиден телефон.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) errs.email = 'Въведи валиден имейл.';
   if (!ORDER.portals.includes(data.address)) errs.address = `Избери къде да доставим: ${ORDER.portals.join(' или ')}.`;
   if (!data.aec) errs.aec = 'Потвърди, че доставката е в АЕЦ Козлодуй.';
